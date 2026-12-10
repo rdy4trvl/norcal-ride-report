@@ -29,7 +29,7 @@ body_class: page-issue
     <section class="card">
       <h2 class="card-title">Past issues</h2>
       <ul class="plain-list">
-        {% assign recent = site.issues | sort: "date" | reverse %}
+        {% assign recent = site.issues | where_exp: "i", "i.date <= site.time" | sort: "date" | reverse %}
         {% for i in recent limit: 5 %}
         <li><a href="{{ i.url | relative_url }}">#{{ i.issue }} · {{ i.headline | default: i.title }}</a> <span class="muted">{{ i.date | date: "%b %-d" }}</span></li>
         {% endfor %}

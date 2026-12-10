@@ -4,7 +4,7 @@ title: Archive
 description: "Every issue of NorCal Ride Report, newest first."
 body_class: page-archive
 ---
-{% assign issues = site.issues | sort: "date" | reverse %}
+{% assign issues = site.issues | where_exp: "i", "i.date <= site.time" | sort: "date" | reverse %}
 <section class="page-hero">
   <div class="wrap">
     <h1>Archive</h1>

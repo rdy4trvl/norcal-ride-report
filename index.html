@@ -4,7 +4,7 @@ title: NorCal Ride Report
 body_class: page-home
 ---
 {% assign today = site.time | date: "%Y-%m-%d" %}
-{% assign issues = site.issues | sort: "date" | reverse %}
+{% assign issues = site.issues | where_exp: "i", "i.date <= site.time" | sort: "date" | reverse %}
 {% assign latest = issues | first %}
 <section class="home-hero">
   <svg class="ridgeline" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true"><path d="M0 200 L180 120 L330 170 L520 80 L700 150 L860 60 L1040 130 L1220 40 L1440 110 L1440 260 L0 260 Z" fill="#0E6A4E"/><path d="M0 230 L220 170 L420 215 L640 150 L860 205 L1080 160 L1300 200 L1440 170 L1440 260 L0 260 Z" fill="#127A5A"/><path d="M0 260 C300 240 520 250 720 236 C940 222 1180 248 1440 236 L1440 260 Z" fill="#F3F4F1"/><path d="M1220 40 L1250 62 L1236 60 L1220 40 L1204 60 L1190 62 Z" fill="#FFFFFF" opacity="0.85"/></svg>

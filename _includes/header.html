@@ -1,4 +1,4 @@
-{% assign latest = site.issues | sort: "date" | last %}
+{% assign latest = site.issues | where_exp: "i", "i.date <= site.time" | sort: "date" | last %}
 <header class="site-header">
   <div class="wrap header-row">
     <a class="brand" href="{{ '/' | relative_url }}">
