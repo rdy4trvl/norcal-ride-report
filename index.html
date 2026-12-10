@@ -1,0 +1,94 @@
+---
+layout: default
+title: NorCal Ride Report
+body_class: page-home
+---
+{% assign today = site.time | date: "%Y-%m-%d" %}
+{% assign issues = site.issues | sort: "date" | reverse %}
+{% assign latest = issues | first %}
+<section class="home-hero">
+  <svg class="ridgeline" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true"><path d="M0 200 L180 120 L330 170 L520 80 L700 150 L860 60 L1040 130 L1220 40 L1440 110 L1440 260 L0 260 Z" fill="#0E6A4E"/><path d="M0 230 L220 170 L420 215 L640 150 L860 205 L1080 160 L1300 200 L1440 170 L1440 260 L0 260 Z" fill="#127A5A"/><path d="M0 260 C300 240 520 250 720 236 C940 222 1180 248 1440 236 L1440 260 Z" fill="#F3F4F1"/><path d="M1220 40 L1250 62 L1236 60 L1220 40 L1204 60 L1190 62 Z" fill="#FFFFFF" opacity="0.85"/></svg>
+  <div class="wrap home-hero-row">
+    <div class="home-hero-text">
+      <p class="eyebrow eyebrow-warm">From the Bay to the Sierra, every Thursday</p>
+      <h1>The week in NorCal cycling</h1>
+      <p class="lead">The news that affects riders, the events worth doing, and the deadlines and trail changes you'd otherwise miss. Five minutes, every kind of rider.</p>
+    </div>
+    {% include signup.html id="home-email" title="Get the briefing" button="Subscribe free" %}
+  </div>
+</section>
+
+<div class="wrap home-sections">
+  {% if latest %}
+  <section class="latest-row" aria-labelledby="latest">
+    <a class="latest-card" href="{{ latest.url | relative_url }}">
+      <span class="eyebrow eyebrow-accent">Latest issue · #{{ latest.issue }} · {{ latest.date | date: "%A, %B %-d, %Y" }}</span>
+      <h2 id="latest">{{ latest.headline | default: latest.title }}</h2>
+      <p>{{ latest.description }}</p>
+      <span class="link-strong">Read the full issue</span>
+    </a>
+    <div class="latest-side">
+      {% if latest.weekend %}
+      <div class="weekend-sign weekend-sign-small"><h2>This weekend</h2><span class="weekend-dates">{{ latest.weekend }}</span></div>
+      {% endif %}
+      {% assign shown = 0 %}
+      {% for d in site.data.deadlines %}{% assign dd = d.date | date: "%Y-%m-%d" %}{% if dd >= today and shown < 2 %}{% assign shown = shown | plus: 1 %}
+      <div class="mini-card mini-card-warm">
+        <span class="deadline-label">{{ d.label }}</span>
+        <span>{{ d.text }}</span>
+      </div>
+      {% endif %}{% endfor %}
+      <a href="{{ '/events/' | relative_url }}">All events and deadlines</a>
+    </div>
+  </section>
+  {% endif %}
+
+  <section aria-labelledby="cal-h" class="stack">
+    <div class="section-head">
+      <h2 id="cal-h" class="display-h2">Coming up in NorCal</h2>
+      <a class="link-strong" href="{{ '/events/' | relative_url }}">Full event calendar</a>
+    </div>
+    <ol class="event-rows">
+      {% assign count = 0 %}
+      {% for e in site.data.events %}{% assign ed = e.date | date: "%Y-%m-%d" %}{% if ed >= today and count < 6 %}{% assign count = count | plus: 1 %}
+      <li>
+        <span class="row-date">{{ e.date | date: "%b %-d" }}</span>
+        <span class="row-main"><a href="{{ e.url }}"><strong>{{ e.name }}</strong></a><br><span class="muted small">{{ e.place }} · {{ e.details }}</span></span>
+        <span class="tag tag-{{ e.type | downcase }}">{{ e.type }}</span>
+      </li>
+      {% endif %}{% endfor %}
+    </ol>
+  </section>
+
+  <section aria-labelledby="region-h" class="stack">
+    <h2 id="region-h" class="display-h2">Browse by region</h2>
+    <div class="region-grid">
+      {% for r in site.data.regions %}
+      <a class="region-card" href="{{ '/events/' | relative_url }}?region={{ r | uri_escape }}">{{ r }}</a>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section aria-labelledby="arch-h" class="stack">
+    <h2 id="arch-h" class="display-h2">Past issues</h2>
+    {% for i in issues limit: 3 %}
+    <a class="issue-row" href="{{ i.url | relative_url }}"><span><strong>#{{ i.issue }} · {{ i.headline | default: i.title }}</strong><br><span class="muted small">{{ i.description }}</span></span><span class="muted small nowrap">{{ i.date | date: "%b %-d" }}</span></a>
+    {% endfor %}
+    <p class="muted small">New issues appear every Thursday. <a href="{{ '/archive/' | relative_url }}">See the full archive</a></p>
+  </section>
+
+  <section class="trust">
+    <div>
+      <h3>Every event is checked</h3>
+      <p>Each listing links to the organizer's own page, checked that week. Anything we can't confirm is marked unconfirmed.</p>
+    </div>
+    <div>
+      <h3>No paid listings</h3>
+      <p>Events can't buy their way into the briefing or the calendar.</p>
+    </div>
+    <div>
+      <h3>Independent</h3>
+      <p>Not affiliated with any club or event. Our editor's connections are listed on the <a href="{{ '/about/' | relative_url }}#disclosure">About page</a>.</p>
+    </div>
+  </section>
+</div>

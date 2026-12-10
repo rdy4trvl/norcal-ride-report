@@ -1,0 +1,17 @@
+# Registration deadlines and price changes. "~" = worked out from the organizer's pricing rule.
+# date: YYYY-MM-DD (used to hide past deadlines)   label: what shows on the site
+- date: 2026-12-28
+  label: "~Dec 28"
+  text: "Huffmaster price goes from $155 to $170"
+- date: 2027-01-17
+  label: "~Jan 17"
+  text: "Low Gap price goes from $170 to $185"
+- date: 2027-01-29
+  label: "Jan 29"
+  text: "Low Gap online registration closes"
+- date: 2027-02-01
+  label: "Feb 1"
+  text: "Chico Wildflower early pricing ends"
+- date: 2027-03-01
+  label: "Mar 1"
+  text: "Sea Otter Gran Fondo Pacifico goes from $160 to $180"

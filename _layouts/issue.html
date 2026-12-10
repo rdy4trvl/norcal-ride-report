@@ -1,0 +1,40 @@
+---
+layout: default
+body_class: page-issue
+---
+{% capture sign %}<div class="weekend-sign"><h2 id="this-weekend">This weekend</h2>{% if page.weekend %}<span class="weekend-dates">{{ page.weekend }}</span>{% endif %}</div>{% endcapture %}
+<section class="issue-hero">
+  <div class="wrap">
+    <p class="eyebrow">Issue #{{ page.issue }} · {{ page.date | date: "%A, %B %-d, %Y" }}</p>
+    <h1>{{ page.headline | default: page.title }}</h1>
+    <nav class="chip-row" aria-label="In this issue" data-toc-chips></nav>
+  </div>
+</section>
+
+<div class="wrap with-aside">
+  <main class="issue-body" id="issue">
+    {{ content | replace: '<h2 id="this-weekend">This weekend</h2>', sign }}
+  </main>
+
+  <aside class="aside">
+    {% include signup.html id="issue-email" title="Get it every Thursday" blurb="Five minutes on what's worth riding, registering for and knowing about in Northern California." dark=true %}
+    <section class="card">
+      <h2 class="card-title">In this issue</h2>
+      <ul class="toc" data-toc></ul>
+    </section>
+    <section class="card card-warm">
+      <h2 class="card-title">Know an event we missed?</h2>
+      <p>Special and annual events only. Send the name, date and organizer link to <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
+    </section>
+    <section class="card">
+      <h2 class="card-title">Past issues</h2>
+      <ul class="plain-list">
+        {% assign recent = site.issues | sort: "date" | reverse %}
+        {% for i in recent limit: 5 %}
+        <li><a href="{{ i.url | relative_url }}">#{{ i.issue }} · {{ i.headline | default: i.title }}</a> <span class="muted">{{ i.date | date: "%b %-d" }}</span></li>
+        {% endfor %}
+      </ul>
+      <a href="{{ '/archive/' | relative_url }}">Full archive</a>
+    </section>
+  </aside>
+</div>

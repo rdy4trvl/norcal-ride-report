@@ -1,0 +1,77 @@
+# Special and annual events only. Keep sorted by date.
+# date: first (or only) day, YYYY-MM-DD. Past events hide automatically when the site rebuilds.
+# type: Road | Gravel | MTB | Racing | Holiday     region: one of the regions in _data/regions.yml
+- name: Petaluma Holiday Lighted Bike Ride
+  date: 2026-12-18
+  type: Holiday
+  place: Petaluma
+  region: North Bay and wine country
+  details: "Flat 5.4-mile loop · Free · Registration required"
+  url: https://form.jotform.com/262978037076973
+- name: "Low Gap: Grasshopper #1"
+  date: 2027-01-31
+  type: Gravel
+  place: Ukiah
+  region: North Bay and wine country
+  details: "59 or 37 miles, mostly dirt · $170 now"
+  deadline: "Price rises about Jan 17 · registration closes Jan 29"
+  url: https://www.grasshopperadventureseries.com/low-gap
+- name: "Huffmaster: Grasshopper #2"
+  date: 2027-02-28
+  type: Gravel
+  place: Maxwell
+  region: Sacramento and Gold Country
+  details: "$155 now, then $170"
+  deadline: "Price rises about Dec 28"
+  url: https://www.grasshopperadventureseries.com
+- name: "King Ridge: Grasshopper #3"
+  date: 2027-03-20
+  type: Gravel
+  place: Monte Rio
+  region: North Bay and wine country
+  details: "Distances: see organizer"
+  url: https://www.grasshopperadventureseries.com
+- name: "Jackson Forest: Grasshopper #4"
+  date: 2027-04-10
+  type: Gravel
+  place: Caspar
+  region: North Bay and wine country
+  details: "Distances: see organizer"
+  url: https://www.grasshopperadventureseries.com
+- name: Sea Otter Gran Fondo Pacifico
+  date: 2027-04-17
+  type: Road
+  place: Laguna Seca
+  region: Santa Cruz and Monterey
+  details: "50 miles · $160 now"
+  deadline: "Price rises to $180 after Mar 1"
+  url: https://www.seaotterclassic.com/?p=23374
+- name: Primavera Century
+  date: 2027-04-18
+  type: Road
+  place: Fremont
+  region: East Bay
+  details: "28, 38, 62, 85 or 101 miles"
+  url: https://ffbc.org/primavera/
+- name: "Levi's GranFondo"
+  date: 2027-04-24
+  type: Road
+  place: Windsor
+  region: North Bay and wine country
+  details: "Medio, Gran and Growler routes reach the coast"
+  url: https://levisgranfondo.com/
+- name: Chico Wildflower
+  date: 2027-04-25
+  type: Road
+  place: Chico
+  region: Sacramento and Gold Country
+  details: "Eight routes, 11 to 125 miles · festival Sat Apr 24"
+  deadline: "Early pricing ends Feb 1"
+  url: https://wildflowercentury.org
+- name: "Ukiah Mendo Gravel Epic: Grasshopper #5"
+  date: 2027-05-23
+  type: Gravel
+  place: Ukiah
+  region: North Bay and wine country
+  details: "Distances: see organizer"
+  url: https://www.grasshopperadventureseries.com

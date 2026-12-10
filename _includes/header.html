@@ -1,0 +1,19 @@
+{% assign latest = site.issues | sort: "date" | last %}
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="{{ '/' | relative_url }}">
+      {% include logo.svg %}
+      <span class="brand-text">
+        <span class="brand-name">NorCal Ride Report</span>
+        <span class="brand-tag">{{ site.tagline }}</span>
+      </span>
+    </a>
+    <nav class="main-nav" aria-label="Main">
+      {% if latest %}<a href="{{ latest.url | relative_url }}"{% if page.collection == "issues" and page.url == latest.url %} aria-current="page"{% endif %}>This week</a>{% endif %}
+      <a href="{{ '/events/' | relative_url }}"{% if page.url == "/events/" %} aria-current="page"{% endif %}>Events</a>
+      <a href="{{ '/archive/' | relative_url }}"{% if page.url == "/archive/" %} aria-current="page"{% endif %}>Archive</a>
+      <a href="{{ '/about/' | relative_url }}"{% if page.url == "/about/" %} aria-current="page"{% endif %}>About</a>
+    </nav>
+    <a class="btn btn-accent header-subscribe" href="{{ '/subscribe/' | relative_url }}">Subscribe</a>
+  </div>
+</header>

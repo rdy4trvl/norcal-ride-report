@@ -1,0 +1,7 @@
+{% assign today = site.time | date: "%Y-%m-%d" %}
+<ol class="deadline-list">
+  {% for d in site.data.deadlines %}{% assign dd = d.date | date: "%Y-%m-%d" %}{% if dd >= today %}
+  <li><span class="deadline-label">{{ d.label }}</span><span>{{ d.text }}</span></li>
+  {% endif %}{% endfor %}
+</ol>
+<p class="muted xsmall">~ means worked out from the organizer's pricing rule.</p>

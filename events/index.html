@@ -1,0 +1,92 @@
+---
+layout: default
+title: Event calendar
+description: "Special and annual rides, races and gran fondos in Northern California, checked against organizer pages each week."
+body_class: page-events
+---
+{% assign today = site.time | date: "%Y-%m-%d" %}
+<section class="page-hero">
+  <div class="wrap stack">
+    <div>
+      <h1>Event calendar</h1>
+      <p class="lead">Special and annual rides, races and gran fondos from the Bay to the Sierra. Every listing links to its organizer and is checked each week. No weekly club rides, no paid placement.</p>
+    </div>
+    <div class="filter-group">
+      <span class="filter-label">Riding type</span>
+      <div class="chip-row" role="group" aria-label="Riding type" data-filter="type">
+        <button type="button" class="chip" aria-pressed="true" data-value="All">All</button>
+        {% assign types = "Road,Gravel,MTB,Racing,Holiday" | split: "," %}{% for t in types %}<button type="button" class="chip" aria-pressed="false" data-value="{{ t }}">{{ t }}</button>{% endfor %}
+      </div>
+    </div>
+    <div class="filter-group">
+      <span class="filter-label">Region</span>
+      <div class="chip-row" role="group" aria-label="Region" data-filter="region">
+        <button type="button" class="chip" aria-pressed="true" data-value="All">All regions</button>
+        {% for r in site.data.regions %}<button type="button" class="chip" aria-pressed="false" data-value="{{ r }}">{{ r }}</button>{% endfor %}
+      </div>
+    </div>
+    <p class="muted small" data-count role="status"></p>
+  </div>
+</section>
+
+<div class="wrap with-aside">
+  <main class="stack-lg" data-events>
+    {% assign upcoming = "" | split: "" %}
+    {% for e in site.data.events %}{% assign ed = e.date | date: "%Y-%m-%d" %}{% if ed >= today %}{% assign upcoming = upcoming | push: e %}{% endif %}{% endfor %}
+    {% assign months = upcoming | group_by_exp: "e", "e.date | date: '%B %Y'" %}
+
+    {% assign dl_count = 0 %}
+    {% for d in site.data.deadlines %}{% assign dd = d.date | date: "%Y-%m-%d" %}{% if dd >= today %}{% assign dl_count = dl_count | plus: 1 %}{% endif %}{% endfor %}
+    {% if dl_count > 0 %}
+    <details class="deadlines-mobile">
+      <summary><span><strong>{{ dl_count }} deadline{% if dl_count != 1 %}s{% endif %} coming up</strong><span class="summary-sub">Tap to see them</span></span>{% include chevron.svg %}</summary>
+      {% include deadlines.html %}
+    </details>
+    {% endif %}
+
+    <div class="empty" data-empty hidden>
+      <p><strong>No events match these filters yet.</strong></p>
+      <p class="muted">Try another region or riding type, or <a href="mailto:{{ site.email }}">tell us about an event we missed</a>.</p>
+    </div>
+
+    {% for m in months %}
+    <section class="month" data-month>
+      <h2 class="month-title">{{ m.name }}</h2>
+      {% for e in m.items %}
+      <article class="event-card" data-type="{{ e.type }}" data-region="{{ e.region }}">
+        <div class="date-block" aria-hidden="true">
+          <span class="date-mon">{{ e.date | date: "%b" | upcase }}</span>
+          <span class="date-day">{{ e.date | date: "%-d" }}</span>
+          <span class="date-dow">{{ e.date | date: "%a" }}</span>
+        </div>
+        <div class="event-main">
+          <div class="event-title-row">
+            <h3>{{ e.name }}</h3>
+            <span class="tag tag-{{ e.type | downcase }}">{{ e.type }}</span>
+          </div>
+          <p class="muted">{{ e.date | date: "%A, %B %-d, %Y" }} · {{ e.place }} · {{ e.region }}</p>
+          <p>{{ e.details }}</p>
+          {% if e.deadline %}<p class="deadline-pill">{{ e.deadline }}</p>{% endif %}
+        </div>
+        <a class="btn btn-outline" href="{{ e.url }}">Event site</a>
+      </article>
+      {% endfor %}
+    </section>
+    {% endfor %}
+    <p class="muted small">Dates and prices are checked against organizer pages each week. Confirm with the organizer before you travel.</p>
+  </main>
+
+  <aside class="aside">
+    {% if dl_count > 0 %}
+    <section class="card deadlines-desktop">
+      <h2 class="card-title-display">Deadlines coming up</h2>
+      {% include deadlines.html %}
+    </section>
+    {% endif %}
+    <section class="card card-warm">
+      <h2 class="card-title">Add your event</h2>
+      <p>Special and annual events open to the public. Send the name, date and organizer link to <a href="mailto:{{ site.email }}">{{ site.email }}</a>. Listings are always free.</p>
+    </section>
+    {% include signup.html id="events-email" title="New events every Thursday" dark=true %}
+  </aside>
+</div>

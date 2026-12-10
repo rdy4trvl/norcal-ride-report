@@ -1,0 +1,11 @@
+{% comment %} Signup form. Pass include.id (unique), include.title, include.button, include.dark (true/false). {% endcomment %}
+<form class="signup{% if include.dark %} signup-dark{% endif %}" data-signup novalidate>
+  {% if include.title %}<h2 class="signup-title">{{ include.title }}</h2>{% endif %}
+  {% if include.blurb %}<p class="signup-blurb">{{ include.blurb }}</p>{% endif %}
+  <label for="{{ include.id }}">Email address</label>
+  <input id="{{ include.id }}" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+  <input class="hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <input type="hidden" name="source" value="{{ include.id }}">
+  <button type="submit" class="btn btn-accent">{{ include.button | default: "Subscribe" }}</button>
+  <p class="signup-note" data-signup-status role="status">Free. One email a week. Unsubscribe anytime.</p>
+</form>

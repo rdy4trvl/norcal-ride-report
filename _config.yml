@@ -1,0 +1,51 @@
+# NorCal Ride Report — site settings
+title: NorCal Ride Report
+tagline: The NorCal cycling briefing
+description: "An independent weekly briefing on cycling in Northern California: the news that affects riders, the events worth doing, and the deadlines you'd otherwise miss."
+# url and baseurl are left out on purpose: GitHub Pages fills them in
+# (rdy4trvl.github.io/norcal-ride-report now, norcalridereport.com once the domain is set).
+timezone: America/Los_Angeles
+lang: en_US
+
+# --- Fill these in -------------------------------------------------
+email: "YOUR-EMAIL@example.com"   # contact address shown on the site
+signup_endpoint: ""               # Google Apps Script web app URL (see apps-script/README.md)
+# -------------------------------------------------------------------
+
+# Issues live in _issues/. An issue dated in the future is NOT published
+# until the site is rebuilt on or after its date (future: false).
+future: false
+collections:
+  issues:
+    output: true
+    permalink: /issues/:year-:month-:day/
+
+defaults:
+  - scope: { path: "", type: issues }
+    values: { layout: issue }
+  - scope: { path: "" }
+    values: { layout: default }
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  auto_ids: true
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+feed:
+  path: "/posts-feed.xml"   # unused (no blog posts); the issues feed is /feed.xml
+  collections:
+    issues:
+      path: "/feed.xml"
+
+exclude:
+  - drafts/
+  - apps-script/
+  - README.md
+  - SETUP.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor/
