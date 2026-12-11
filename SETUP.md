@@ -2,14 +2,14 @@
 
 Everything below is done once. Times are estimates.
 
-## 1. Fill in the contact email (1 minute)
-In `_config.yml`, replace `YOUR-EMAIL@example.com` with the address readers should use.
+## 1. Contact email: done
+`norcalridereport@gmail.com` is set in `_config.yml`.
 
 ## 2. Turn on the signup form (5 minutes)
 Follow `apps-script/README.md`, then paste the web app URL into `signup_endpoint` in `_config.yml`.
 
-## 3. Register the domain (10 minutes, about $12 a year)
-Buy **norcalridereport.com** at any registrar (Cloudflare, Porkbun, Namecheap, Squarespace Domains).
+## 3. Register the domain: done
+**norcalridereport.com** is registered at Porkbun.
 
 ## 4. Point the domain at GitHub Pages (10 minutes, then up to 24 hours to take effect)
 At the registrar's DNS settings add:

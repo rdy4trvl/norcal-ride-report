@@ -8,7 +8,7 @@ timezone: America/Los_Angeles
 lang: en_US
 
 # --- Fill these in -------------------------------------------------
-email: "YOUR-EMAIL@example.com"   # contact address shown on the site
+email: "norcalridereport@gmail.com"   # contact address shown on the site
 signup_endpoint: ""               # Google Apps Script web app URL (see apps-script/README.md)
 # -------------------------------------------------------------------
 
