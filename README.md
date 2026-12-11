@@ -29,9 +29,9 @@ Built with Jekyll and hosted on GitHub Pages. No build tools to install: GitHub 
 
 ```
 ---
-title: "NorCal Ride Report — Issue #2"
+title: "Short headline"
 date: 2026-12-24
-issue: 2
+issue: 2            # internal only, never shown on the site
 headline: "Short headline"
 weekend: "Fri Dec 25 – Sun Dec 27"
 description: "One sentence for search results, under 155 characters."

@@ -22,7 +22,7 @@ body_class: page-home
   {% if latest %}
   <section class="latest-row" aria-labelledby="latest">
     <a class="latest-card" href="{{ latest.url | relative_url }}">
-      <span class="eyebrow eyebrow-accent">Latest issue · #{{ latest.issue }} · {{ latest.date | date: "%A, %B %-d, %Y" }}</span>
+      <span class="eyebrow eyebrow-accent">Latest issue · {{ latest.date | date: "%A, %B %-d, %Y" }}</span>
       <h2 id="latest">{{ latest.headline | default: latest.title }}</h2>
       <p>{{ latest.description }}</p>
       <span class="link-strong">Read the full issue</span>
@@ -72,7 +72,7 @@ body_class: page-home
   <section aria-labelledby="arch-h" class="stack">
     <h2 id="arch-h" class="display-h2">Past issues</h2>
     {% for i in issues limit: 3 %}
-    <a class="issue-row" href="{{ i.url | relative_url }}"><span><strong>#{{ i.issue }} · {{ i.headline | default: i.title }}</strong><br><span class="muted small">{{ i.description }}</span></span><span class="muted small nowrap">{{ i.date | date: "%b %-d" }}</span></a>
+    <a class="issue-row" href="{{ i.url | relative_url }}"><span><strong>{{ i.headline | default: i.title }}</strong><br><span class="muted small">{{ i.description }}</span></span><span class="muted small nowrap">{{ i.date | date: "%b %-d" }}</span></a>
     {% endfor %}
     <p class="muted small">New issues appear every Thursday. <a href="{{ '/archive/' | relative_url }}">See the full archive</a></p>
   </section>

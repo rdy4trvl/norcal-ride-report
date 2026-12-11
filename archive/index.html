@@ -20,7 +20,7 @@ body_class: page-archive
       <h2 class="month-title">{{ y.name }}</h2>
       {% for i in y.items %}
       <a class="archive-issue" href="{{ i.url | relative_url }}">
-        <span class="archive-issue-meta">Issue #{{ i.issue }} · {{ i.date | date: "%A, %B %-d, %Y" }}</span>
+        <span class="archive-issue-meta">{{ i.date | date: "%A, %B %-d, %Y" }}</span>
         <span class="archive-issue-title">{{ i.headline | default: i.title }}</span>
         <span class="archive-issue-desc">{{ i.description }}</span>
       </a>

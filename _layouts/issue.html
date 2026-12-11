@@ -5,7 +5,7 @@ body_class: page-issue
 {% capture sign %}<div class="weekend-sign"><h2 id="this-weekend">This weekend</h2>{% if page.weekend %}<span class="weekend-dates">{{ page.weekend }}</span>{% endif %}</div>{% endcapture %}
 <section class="issue-hero">
   <div class="wrap">
-    <p class="eyebrow">Issue #{{ page.issue }} · {{ page.date | date: "%A, %B %-d, %Y" }}</p>
+    <p class="eyebrow">{{ page.date | date: "%A, %B %-d, %Y" }}</p>
     <h1>{{ page.headline | default: page.title }}</h1>
     <nav class="chip-row" aria-label="In this issue" data-toc-chips></nav>
   </div>
@@ -31,7 +31,7 @@ body_class: page-issue
       <ul class="plain-list">
         {% assign recent = site.issues | where_exp: "i", "i.date <= site.time" | sort: "date" | reverse %}
         {% for i in recent limit: 5 %}
-        <li><a href="{{ i.url | relative_url }}">#{{ i.issue }} · {{ i.headline | default: i.title }}</a> <span class="muted">{{ i.date | date: "%b %-d" }}</span></li>
+        <li><a href="{{ i.url | relative_url }}">{{ i.headline | default: i.title }}</a> <span class="muted">{{ i.date | date: "%b %-d" }}</span></li>
         {% endfor %}
       </ul>
       <a href="{{ '/archive/' | relative_url }}">Full archive</a>
