@@ -24,20 +24,20 @@
   details: "$155 now, then $170"
   deadline: "Price rises about Dec 28"
   url: https://www.grasshopperadventureseries.com
-- name: "King Ridge: Grasshopper #3"
+- name: "Geysers-Pine Flat: Grasshopper #3"
   date: 2027-03-20
-  type: Gravel
-  place: Monte Rio
+  type: Road
+  place: Healdsburg
   region: North Bay and wine country
   details: "Distances: see organizer"
-  url: https://www.grasshopperadventureseries.com
-- name: "Jackson Forest: Grasshopper #4"
-  date: 2027-04-10
-  type: Gravel
-  place: Caspar
+  url: https://www.grasshopperadventureseries.com/geyserspineflat
+- name: "Angwin Classic MTB: Grasshopper #4"
+  date: 2027-04-11
+  type: MTB
+  place: Angwin
   region: North Bay and wine country
-  details: "Distances: see organizer"
-  url: https://www.grasshopperadventureseries.com
+  details: "13-mile loop of trails and dirt roads"
+  url: https://www.grasshopperadventureseries.com/angwinclassic
 - name: Sea Otter Gran Fondo Pacifico
   date: 2027-04-17
   type: Road
@@ -65,7 +65,7 @@
   type: Road
   place: Chico
   region: Sacramento and Gold Country
-  details: "Eight routes, 11 to 125 miles · festival Sat Apr 24"
+  details: "Eight routes, 12 to 125 miles · festival Sat Apr 24"
   deadline: "Early pricing ends Feb 1"
   url: https://wildflowercentury.org
 - name: "Ukiah Mendo Gravel Epic: Grasshopper #5"
